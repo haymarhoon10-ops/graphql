@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GraphQL Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+  <h2>Login</h2>
+  <input id="usernameInput" placeholder="Username or Email">
+  <input id="passwordInput" type="password" placeholder="Password">
+  <button onclick="login()">Sign In</button>
+  <p id="errorMsg"></p>
+</div>
+
+<div class="container" id="dashboard" hidden>
+
+  <div class="header">
+    <h1 id="username">Profile</h1>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="section">
+    <h2>User Information</h2>
+    <div class="stats">
+      <div class="stat-box">
+        <h3>ID</h3>
+        <p id="uid">-</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>Total XP</h3>
+        <p id="totalXP">-</p>
+      </div>
+
+      <div class="stat-box">
+  <h3>Level</h3>
+  <p id="userLevel">-</p>
+</div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Audit Ratio</h2>
+    <p>Given: <span id="auditUp">-</span> | Received: <span id="auditDown">-</span></p>
+    <p>Ratio: <strong id="auditRatio">-</strong></p>
+    <svg id="auditChart" width="300" height="120"></svg>
+  </div>
+
+  <div class="section">
+    <h2>Projects PASS / FAIL</h2>
+    <p>Pass: <span id="passCount">-</span> | Fail: <span id="failCount">-</span></p>
+    <svg id="passFailChart" width="300" height="120"></svg>
+  </div>
+
+<div class="section">
+  <h2>XP Earned Per Project</h2>
+  <p>Total XP accumulated in each project</p>
+  <svg id="xpProjectChart" width="600" height="400"></svg>
+</div>
+
+
+
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
